@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PISA Classroom · Thailand in PISA 2000–2025</title>
+<style>
+:root{
+  --board:#1c2f2a; --board2:#22392f; --chalk:#efe9d8; --dim:#9fb5ac; --faint:#6d8a80;
+  --cream:#f3ecda; --ink:#22302c; --muted:#5d6b66; --red:#ff6b5a; --gold:#e0a800; --yel:#d9a400;
+  --b1:#f4e3b1; --b2:#cfe0b8; --b3:#8fc1ae; --b4:#4f8273; --b5:#2e5047;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--board);color:var(--chalk);font-family:var(--sans);font-size:13px;line-height:1.45;
+  background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.045),transparent 55%),
+                   radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.25),transparent 60%);}
+.app{display:grid;grid-template-columns:290px minmax(560px,1fr) 340px;gap:22px;padding:12px 22px;min-height:100vh;max-width:1500px;margin:0 auto}
+h1{font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.02;margin:0 0 10px;letter-spacing:.3px}
+.lede{color:var(--dim);margin:0 0 16px}
+.card{background:var(--cream);color:var(--ink);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px}
+.dark .label,.label.on-dark{color:var(--dim)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;border:1.5px solid #cbbf9f;background:transparent;color:var(--ink);border-radius:999px;padding:6px 0;font:600 12px var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.yearrow{display:flex;align-items:center;gap:10px}
+.play{width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;font-size:13px;flex:none}
+input[type=range]{flex:1;accent-color:var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:2px 0 0 44px}
+.ticks span{cursor:pointer}.ticks span.on{color:var(--ink);font-weight:700}
+.seat{display:flex;align-items:baseline;gap:8px;font-family:var(--serif)}
+.seat .big{font-size:46px;font-weight:700;color:var(--red);line-height:1}
+.seat .of{font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.stats div{font-size:10.5px;color:var(--muted)} .stats b{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.legend{font-size:11.5px;color:var(--chalk)}
+.legend .row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.legend .sw{width:14px;height:10px;border-radius:2px;flex:none}
+.legend .rng{color:var(--dim);font-size:10.5px;margin-left:auto}
+.foot{font-size:10.5px;color:#b9c9c2;margin-top:12px}
+.foot a{color:#d8e4de}
+/* centre */
+.board{position:relative}
+.boardhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px dashed rgba(239,233,216,.25);padding-bottom:6px;margin-bottom:4px}
+.chalkyear{font-family:var(--serif);font-size:44px;line-height:1;color:var(--chalk);text-shadow:0 0 1px rgba(255,255,255,.6),0 0 8px rgba(239,233,216,.15)}
+.chalkyear small{font-size:18px;color:var(--dim);margin-left:8px}
+.front{font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+svg#room{width:100%;height:auto;display:block;overflow:visible}
+.desk{cursor:pointer;transition:transform 1s cubic-bezier(.55,.05,.25,1),opacity .6s}
+.desk rect.top{transition:fill .6s,stroke .2s}
+.desk:hover rect.top,.desk:focus rect.top{stroke:#fff;stroke-width:2}
+.desk:focus{outline:none}
+.desk.sel rect.top{stroke:var(--yel);stroke-width:3}
+.desk.th rect.top{filter:drop-shadow(0 0 6px rgba(255,107,90,.8))}
+.tag{font:700 10px var(--sans);fill:#fff;letter-spacing:.06em;pointer-events:none}
+.teacher{fill:#3c5a50}
+/* right */
+.cmp h3{font-family:var(--serif);font-size:17px;margin:0 0 2px;line-height:1.2}
+.cmp .sub{font-size:11px;color:var(--muted);margin-bottom:6px}
+.k{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:11px}
+.k i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.story h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.step{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid transparent;color:var(--chalk);padding:7px 10px;margin:2px 0;cursor:pointer;font:13px/1.4 var(--sans);border-radius:0 6px 6px 0}
+.step b{font-family:var(--serif);font-size:18px;color:var(--gold);margin-right:6px}
+.step:hover{background:rgba(255,255,255,.05)}
+.step.on{border-left-color:var(--gold);background:rgba(224,168,0,.08)}
+#tip{position:fixed;pointer-events:none;background:#fffdf6;color:var(--ink);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:12px;min-width:200px;opacity:0;transition:opacity .15s;z-index:9}
+#tip .n{font:700 15px var(--serif)} #tip .m{color:var(--muted)}
+.hint{font-size:11px;color:var(--dim);text-align:center;margin-top:0}
+@media (max-width:1150px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- left -->
+  <aside>
+    <h1>The PISA<br>Classroom</h1>
+    <p class="lede">If every education system were a student in one room, where would Thailand sit? Desks are seated by score: the best sit at the front.</p>
+    <div class="card">
+      <div class="label">Subject</div>
+      <div class="seg" id="subj">
+        <button data-s="r" aria-pressed="true">Reading</button><button data-s="m" aria-pressed="false">Maths</button><button data-s="s" aria-pressed="false">Science</button>
+      </div>
+      <div class="label">PISA year</div>
+      <div class="yearrow"><button class="play" id="play" aria-label="Play through the years">▶</button>
+        <input type="range" id="year" min="0" max="8" step="1" value="8" aria-label="PISA year"></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="card" id="thcard"></div>
+    <div class="legend" id="legend"></div>
+    <div class="foot">Data: OECD PISA 2000–2025 via Our World in Data; B-S-J-Z (China) from OECD/Singapore MOE. Seat = rank among systems in this dataset, not the official OECD rank.<br>Viz: Porawoot Buranadilok · #FirstVizRedo · Dec 2026</div>
+  </aside>
+  <!-- centre -->
+  <main class="board">
+    <div class="boardhead"><div class="chalkyear" id="chalk">2025</div><div class="front">▲ Front of the class · highest scores</div></div>
+    <svg id="room" viewBox="0 0 640 640" role="img" aria-label="Classroom of education systems seated by PISA score"></svg>
+    <div class="hint">Hover a desk for its 25-year trend · click to compare it with Thailand · press ▶ to watch the room reshuffle</div>
+  </main>
+  <!-- right -->
+  <aside>
+    <div class="card cmp">
+      <h3 id="cmpTitle"></h3>
+      <div class="sub" id="cmpSub"></div>
+      <div><span class="k"><i style="background:var(--red)"></i>Thailand</span><span class="k"><i style="background:var(--muted)"></i>OECD average</span><span class="k" id="kSel"><i style="background:var(--yel)"></i><span></span></span></div>
+      <svg id="cmp" viewBox="0 0 310 210"></svg>
+    </div>
+    <div class="story">
+      <h4>Thailand's 25-year journey</h4>
+      <div id="steps"></div>
+    </div>
+  </aside>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = {"years":[2000,2003,2006,2009,2012,2015,2018,2022,2025],"oecd":{"r":{"2000":493,"2003":494,"2006":485,"2009":490,"2012":492,"2015":489,"2018":485,"2022":476,"2025":461},"m":{"2003":499,"2006":490,"2009":492,"2012":488,"2015":485,"2018":487,"2022":472,"2025":463},"s":{"2006":495,"2009":498,"2012":496,"2015":489,"2018":487,"2022":485,"2025":482}},"c":{"Finland":{"r":{"2000":546,"2003":543,"2006":547,"2009":536,"2012":524,"2015":526,"2018":520,"2022":490,"2025":474},"m":{"2003":544,"2006":548,"2009":541,"2012":519,"2015":511,"2018":507,"2022":484,"2025":469},"s":{"2006":563,"2009":554,"2012":545,"2015":531,"2018":522,"2022":511,"2025":504}},"Canada":{"r":{"2000":534,"2003":528,"2006":527,"2009":524,"2012":523,"2015":527,"2018":520,"2022":507,"2025":490},"m":{"2003":532,"2006":527,"2009":527,"2012":518,"2015":516,"2018":512,"2022":497,"2025":485},"s":{"2006":534,"2009":529,"2012":525,"2015":528,"2018":518,"2022":515,"2025":510}},"New Zealand":{"r":{"2000":529,"2003":522,"2006":521,"2009":521,"2012":512,"2015":509,"2018":506,"2022":501,"2025":497},"m":{"2003":523,"2006":522,"2009":519,"2012":500,"2015":495,"2018":494,"2022":479,"2025":480},"s":{"2006":530,"2009":532,"2012":516,"2015":513,"2018":508,"2022":504,"2025":509}},"Australia":{"r":{"2000":528,"2003":525,"2006":513,"2009":515,"2012":512,"2015":503,"2018":503,"2022":498,"2025":491},"m":{"2003":524,"2006":520,"2009":514,"2012":504,"2015":494,"2018":491,"2022":487,"2025":478},"s":{"2006":527,"2009":527,"2012":521,"2015":510,"2018":503,"2022":507,"2025":509}},"Ireland":{"r":{"2000":527,"2003":515,"2006":517,"2009":496,"2012":523,"2015":521,"2018":518,"2022":516,"2025":500},"m":{"2003":503,"2006":501,"2009":487,"2012":501,"2015":504,"2018":500,"2022":492,"2025":480},"s":{"2006":508,"2009":508,"2012":522,"2015":503,"2018":496,"2022":504,"2025":500}},"Hong Kong (China)":{"r":{"2000":525,"2003":510,"2006":536,"2009":533,"2012":545,"2015":527,"2018":524,"2022":500,"2025":480},"m":{"2003":550,"2006":547,"2009":555,"2012":561,"2015":548,"2018":551,"2022":540,"2025":522},"s":{"2006":542,"2009":549,"2012":555,"2015":523,"2018":517,"2022":520,"2025":496}},"Korea":{"r":{"2000":525,"2003":534,"2006":556,"2009":539,"2012":536,"2015":517,"2018":514,"2022":515,"2025":501},"m":{"2003":542,"2006":547,"2009":546,"2012":554,"2015":524,"2018":526,"2022":527,"2025":522},"s":{"2006":522,"2009":538,"2012":538,"2015":516,"2018":519,"2022":528,"2025":526}},"Japan":{"r":{"2000":522,"2003":498,"2006":498,"2009":520,"2012":538,"2015":516,"2018":504,"2022":516,"2025":503},"m":{"2003":534,"2006":523,"2009":529,"2012":536,"2015":532,"2018":527,"2022":536,"2025":525},"s":{"2006":531,"2009":539,"2012":547,"2015":538,"2018":529,"2022":547,"2025":538}},"Sweden":{"r":{"2000":516,"2003":514,"2006":507,"2009":497,"2012":483,"2015":500,"2018":506,"2022":487,"2025":466},"m":{"2003":509,"2006":502,"2009":494,"2012":478,"2015":494,"2018":502,"2022":482,"2025":464},"s":{"2006":503,"2009":495,"2012":485,"2015":493,"2018":499,"2022":494,"2025":485}},"Belgium":{"r":{"2000":507,"2003":507,"2006":501,"2009":506,"2012":509,"2015":499,"2018":493,"2022":479,"2025":466},"m":{"2003":529,"2006":520,"2009":515,"2012":515,"2015":507,"2018":508,"2022":489,"2025":480},"s":{"2006":510,"2009":507,"2012":505,"2015":502,"2018":499,"2022":491,"2025":490}},"Iceland":{"r":{"2000":507,"2003":492,"2006":484,"2009":500,"2012":483,"2015":482,"2018":474,"2022":436,"2025":422},"m":{"2003":515,"2006":506,"2009":507,"2012":493,"2015":488,"2018":495,"2022":459,"2025":450},"s":{"2006":491,"2009":496,"2012":478,"2015":473,"2018":475,"2022":447,"2025":441}},"France":{"r":{"2000":505,"2003":496,"2006":488,"2009":496,"2012":505,"2015":499,"2018":493,"2022":474,"2025":456},"m":{"2003":511,"2006":496,"2009":497,"2012":495,"2015":493,"2018":495,"2022":474,"2025":458},"s":{"2006":495,"2009":498,"2012":499,"2015":495,"2018":493,"2022":487,"2025":483}},"Norway":{"r":{"2000":505,"2003":500,"2006":484,"2009":503,"2012":504,"2015":513,"2018":499,"2022":477,"2025":453},"m":{"2003":495,"2006":490,"2009":498,"2012":489,"2015":502,"2018":501,"2022":468,"2025":452},"s":{"2006":487,"2009":500,"2012":495,"2015":498,"2018":490,"2022":478,"2025":470}},"United States":{"r":{"2000":504,"2003":495,"2009":500,"2012":498,"2015":497,"2018":505,"2022":504,"2025":490},"m":{"2003":483,"2006":474,"2009":487,"2012":481,"2015":470,"2018":478,"2022":465,"2025":463},"s":{"2006":489,"2009":502,"2012":497,"2015":496,"2018":502,"2022":499,"2025":502}},"Denmark":{"r":{"2000":497,"2003":492,"2006":494,"2009":495,"2012":496,"2015":500,"2018":501,"2022":489,"2025":460},"m":{"2003":514,"2006":513,"2009":503,"2012":500,"2015":511,"2018":509,"2022":489,"2025":471},"s":{"2006":496,"2009":499,"2012":498,"2015":502,"2018":493,"2022":494,"2025":478}},"Switzerland":{"r":{"2000":494,"2003":499,"2006":499,"2009":501,"2012":509,"2015":492,"2018":484,"2022":483,"2025":470},"m":{"2003":527,"2006":530,"2009":534,"2012":531,"2015":521,"2018":515,"2022":508,"2025":499},"s":{"2006":512,"2009":517,"2012":515,"2015":506,"2018":495,"2022":503,"2025":501}},"Spain":{"r":{"2000":493,"2003":481,"2006":461,"2009":481,"2012":488,"2015":496,"2022":474,"2025":451},"m":{"2003":485,"2006":480,"2009":483,"2012":484,"2015":486,"2022":473,"2025":457},"s":{"2006":488,"2009":488,"2012":496,"2015":493,"2022":485,"2025":477}},"Austria":{"r":{"2000":492,"2003":491,"2006":490,"2012":490,"2015":485,"2018":484,"2022":480,"2025":467},"m":{"2003":506,"2006":505,"2012":506,"2015":497,"2018":499,"2022":487,"2025":477},"s":{"2006":511,"2012":506,"2015":495,"2018":490,"2022":491,"2025":497}},"Czechia":{"r":{"2000":492,"2003":489,"2006":483,"2009":478,"2012":493,"2015":487,"2018":490,"2022":489,"2025":468},"m":{"2003":516,"2006":510,"2009":493,"2012":499,"2015":492,"2018":499,"2022":487,"2025":477},"s":{"2006":513,"2009":500,"2012":508,"2015":493,"2018":497,"2022":498,"2025":490}},"Italy":{"r":{"2000":487,"2003":476,"2006":469,"2009":486,"2012":490,"2015":485,"2018":476,"2022":482,"2025":474},"m":{"2003":466,"2006":462,"2009":483,"2012":485,"2015":490,"2018":487,"2022":471,"2025":468},"s":{"2006":475,"2009":489,"2012":494,"2015":481,"2018":468,"2022":477,"2025":483}},"Germany":{"r":{"2000":484,"2003":491,"2006":495,"2009":497,"2012":508,"2015":509,"2018":498,"2022":480,"2025":465},"m":{"2003":503,"2006":504,"2009":513,"2012":514,"2015":506,"2018":500,"2022":475,"2025":464},"s":{"2006":516,"2009":520,"2012":524,"2015":509,"2018":503,"2022":492,"2025":486}},"Hungary":{"r":{"2000":480,"2003":482,"2006":482,"2009":494,"2012":488,"2015":470,"2018":476,"2022":473,"2025":452},"m":{"2003":490,"2006":491,"2009":490,"2012":477,"2015":477,"2018":481,"2022":473,"2025":459},"s":{"2006":504,"2009":503,"2012":494,"2015":477,"2018":481,"2022":486,"2025":480}},"Poland":{"r":{"2000":479,"2003":497,"2006":508,"2009":500,"2012":518,"2015":506,"2018":512,"2022":489,"2025":482},"m":{"2003":490,"2006":495,"2009":495,"2012":518,"2015":504,"2018":516,"2022":489,"2025":484},"s":{"2006":498,"2009":508,"2012":526,"2015":501,"2018":511,"2022":499,"2025":495}},"Greece":{"r":{"2000":474,"2003":472,"2006":460,"2009":483,"2012":477,"2015":467,"2018":457,"2022":438,"2025":423},"m":{"2003":445,"2006":459,"2009":466,"2012":453,"2015":454,"2018":451,"2022":430,"2025":424},"s":{"2006":473,"2009":470,"2012":467,"2015":455,"2018":452,"2022":441,"2025":434}},"Portugal":{"r":{"2000":470,"2003":478,"2006":472,"2009":489,"2012":488,"2015":498,"2018":492,"2022":477,"2025":462},"m":{"2003":466,"2006":466,"2009":487,"2012":487,"2015":492,"2018":492,"2022":472,"2025":460},"s":{"2006":474,"2009":493,"2012":489,"2015":501,"2018":492,"2022":484,"2025":482}},"Russia":{"r":{"2000":462,"2003":442,"2006":440,"2009":459,"2012":475,"2015":495,"2018":479},"m":{"2003":468,"2006":476,"2009":468,"2012":482,"2015":494,"2018":488},"s":{"2006":479,"2009":478,"2012":486,"2015":487,"2018":478}},"Latvia":{"r":{"2000":458,"2003":491,"2006":479,"2009":484,"2012":489,"2015":488,"2018":479,"2022":475,"2025":430},"m":{"2003":483,"2006":486,"2009":482,"2012":491,"2015":482,"2018":496,"2022":483,"2025":460},"s":{"2006":490,"2009":494,"2012":502,"2015":490,"2018":487,"2022":494,"2025":468}},"Israel":{"r":{"2000":452,"2006":439,"2009":474,"2012":486,"2015":479,"2018":470,"2022":474,"2025":436},"m":{"2006":442,"2009":447,"2012":466,"2015":470,"2018":463,"2022":458,"2025":433},"s":{"2006":454,"2009":455,"2012":470,"2015":467,"2018":462,"2022":465,"2025":442}},"Luxembourg":{"r":{"2000":441,"2003":479,"2006":479,"2009":472,"2012":488,"2015":481,"2018":470,"2025":443},"m":{"2003":493,"2006":490,"2009":489,"2012":490,"2015":486,"2018":483,"2025":458},"s":{"2006":486,"2009":484,"2012":491,"2015":483,"2018":477,"2025":474}},"Thailand":{"r":{"2000":431,"2003":420,"2006":417,"2009":421,"2012":441,"2015":409,"2018":393,"2022":379,"2025":392},"m":{"2003":417,"2006":417,"2009":419,"2012":427,"2015":415,"2018":419,"2022":394,"2025":407},"s":{"2006":421,"2009":425,"2012":444,"2015":421,"2018":426,"2022":409,"2025":432}},"Bulgaria":{"r":{"2000":430,"2006":402,"2009":429,"2012":436,"2015":432,"2018":420,"2022":404,"2025":387},"m":{"2006":413,"2009":428,"2012":439,"2015":441,"2018":436,"2022":417,"2025":405},"s":{"2006":434,"2009":439,"2012":446,"2015":446,"2018":424,"2022":421,"2025":421}},"Romania":{"r":{"2000":428,"2006":396,"2009":424,"2012":438,"2015":434,"2018":428,"2022":428,"2025":413},"m":{"2006":415,"2009":427,"2012":445,"2015":444,"2018":430,"2022":428,"2025":419},"s":{"2006":418,"2009":428,"2012":439,"2015":435,"2018":426,"2022":428,"2025":425}},"Mexico":{"r":{"2000":422,"2003":400,"2006":410,"2009":425,"2012":424,"2015":423,"2018":420,"2022":415,"2025":408},"m":{"2003":385,"2006":406,"2009":419,"2012":413,"2015":408,"2018":409,"2022":395,"2025":388},"s":{"2006":410,"2009":416,"2012":415,"2015":416,"2018":419,"2022":410,"2025":414}},"Argentina":{"r":{"2000":418,"2006":374,"2009":398,"2012":396,"2018":402,"2022":401,"2025":389},"m":{"2006":381,"2009":388,"2012":388,"2018":379,"2022":378,"2025":367},"s":{"2006":391,"2009":401,"2012":406,"2018":404,"2022":406,"2025":393}},"Chile":{"r":{"2000":410,"2006":442,"2009":449,"2012":441,"2015":459,"2018":452,"2022":448,"2025":436},"m":{"2006":411,"2009":421,"2012":423,"2015":423,"2018":417,"2022":412,"2025":403},"s":{"2006":438,"2009":447,"2012":445,"2015":447,"2018":444,"2022":444,"2025":442}},"Brazil":{"r":{"2000":396,"2003":403,"2006":393,"2009":412,"2012":407,"2015":407,"2018":413,"2022":410,"2025":408},"m":{"2003":356,"2006":370,"2009":386,"2012":389,"2015":377,"2018":384,"2022":379,"2025":377},"s":{"2006":390,"2009":405,"2012":402,"2015":401,"2018":404,"2022":403,"2025":409}},"North Macedonia":{"r":{"2000":373,"2015":352,"2018":393,"2022":359,"2025":357},"m":{"2015":371,"2018":394,"2022":389,"2025":380},"s":{"2015":384,"2018":413,"2022":380,"2025":378}},"Indonesia":{"r":{"2000":371,"2003":382,"2006":393,"2009":402,"2012":396,"2015":397,"2018":371,"2022":359,"2025":365},"m":{"2003":360,"2006":391,"2009":371,"2012":375,"2015":386,"2018":379,"2022":366,"2025":364},"s":{"2006":393,"2009":383,"2012":382,"2015":403,"2018":396,"2022":383,"2025":389}},"Albania":{"r":{"2000":349,"2009":385,"2012":394,"2015":405,"2018":405,"2022":358,"2025":408},"m":{"2009":377,"2012":394,"2015":413,"2018":437,"2022":368,"2025":433},"s":{"2009":391,"2012":397,"2015":427,"2018":417,"2022":376,"2025":435}},"Peru":{"r":{"2000":327,"2009":370,"2012":384,"2015":398,"2018":401,"2022":408,"2025":390},"m":{"2009":365,"2012":368,"2015":387,"2018":400,"2022":391,"2025":382},"s":{"2009":369,"2012":373,"2015":397,"2018":404,"2022":408,"2025":406}},"Netherlands":{"m":{"2003":538,"2006":531,"2009":526,"2012":523,"2015":512,"2018":519,"2022":493,"2025":483},"r":{"2003":513,"2006":507,"2009":508,"2012":511,"2015":503,"2018":485,"2022":459,"2025":441},"s":{"2006":525,"2009":522,"2012":522,"2015":509,"2018":503,"2022":488,"2025":485}},"Macao (China)":{"m":{"2003":527,"2006":525,"2009":525,"2012":538,"2015":544,"2018":558,"2022":552,"2025":549},"r":{"2003":498,"2006":492,"2009":487,"2012":509,"2015":509,"2018":525,"2022":510,"2025":501},"s":{"2006":511,"2009":511,"2012":521,"2015":529,"2018":544,"2022":543,"2025":541}},"Slovakia":{"m":{"2003":498,"2006":492,"2009":497,"2012":482,"2015":475,"2018":486,"2022":464,"2025":469},"r":{"2003":469,"2006":466,"2009":477,"2012":463,"2015":453,"2018":458,"2022":447,"2025":448},"s":{"2006":488,"2009":490,"2012":471,"2015":461,"2018":464,"2022":462,"2025":475}},"Türkiye":{"m":{"2003":423,"2006":424,"2009":445,"2012":448,"2015":420,"2018":454,"2022":453,"2025":462},"r":{"2003":441,"2006":447,"2009":464,"2012":475,"2015":428,"2018":466,"2022":456,"2025":472},"s":{"2006":424,"2009":454,"2012":463,"2015":425,"2018":468,"2022":476,"2025":494}},"Uruguay":{"m":{"2003":422,"2006":427,"2009":427,"2012":409,"2015":418,"2018":418,"2022":409,"2025":405},"r":{"2003":434,"2006":413,"2009":426,"2012":411,"2015":437,"2018":427,"2022":430,"2025":423},"s":{"2006":428,"2009":427,"2012":416,"2015":435,"2018":426,"2022":435,"2025":445}},"Tunisia":{"m":{"2003":359,"2006":365,"2009":371,"2012":388,"2015":367},"r":{"2003":375,"2006":380,"2009":404,"2012":404,"2015":361},"s":{"2006":386,"2009":401,"2012":398,"2015":386}},"Chinese Taipei":{"m":{"2006":549,"2009":543,"2012":560,"2015":542,"2018":531,"2022":547,"2025":546},"r":{"2006":496,"2009":495,"2012":523,"2015":497,"2018":503,"2022":515,"2025":508},"s":{"2006":532,"2009":520,"2012":523,"2015":532,"2018":516,"2022":537,"2025":540}},"Estonia":{"m":{"2006":515,"2009":512,"2012":521,"2015":520,"2018":523,"2022":510,"2025":508},"r":{"2006":501,"2009":501,"2012":516,"2015":519,"2018":523,"2022":511,"2025":499},"s":{"2006":531,"2009":528,"2012":541,"2015":534,"2018":530,"2022":526,"2025":527}},"Slovenia":{"m":{"2006":504,"2009":501,"2012":501,"2015":510,"2018":509,"2022":485,"2025":460},"r":{"2006":494,"2009":483,"2012":481,"2015":505,"2018":495,"2022":469,"2025":445},"s":{"2006":519,"2009":512,"2012":514,"2015":513,"2018":507,"2022":500,"2025":484}},"United Kingdom":{"m":{"2006":495,"2009":492,"2012":494,"2015":492,"2018":502,"2022":489,"2025":488},"r":{"2006":495,"2009":494,"2012":499,"2015":498,"2018":504,"2022":494,"2025":494},"s":{"2006":515,"2009":514,"2012":514,"2015":509,"2018":505,"2022":500,"2025":511}},"Lithuania":{"m":{"2006":486,"2009":477,"2012":479,"2015":478,"2018":481,"2022":475,"2025":470},"r":{"2006":470,"2009":468,"2012":477,"2015":472,"2018":476,"2022":472,"2025":464},"s":{"2006":488,"2009":491,"2012":496,"2015":475,"2018":482,"2022":484,"2025":488}},"Azerbaijan":{"m":{"2006":476,"2009":431,"2025":422},"r":{"2006":353,"2009":362,"2025":374},"s":{"2006":382,"2009":373,"2025":409}},"Croatia":{"m":{"2006":467,"2009":460,"2012":471,"2015":464,"2018":464,"2022":463,"2025":455},"r":{"2006":477,"2009":476,"2012":485,"2015":487,"2018":479,"2022":475,"2025":453},"s":{"2006":493,"2009":486,"2012":491,"2015":475,"2018":472,"2022":483,"2025":476}},"Serbia":{"m":{"2006":435,"2009":442,"2012":449,"2018":448,"2022":440,"2025":417},"r":{"2006":401,"2009":442,"2012":446,"2018":439,"2022":440,"2025":415},"s":{"2006":436,"2009":443,"2012":445,"2018":440,"2022":447,"2025":429}},"Montenegro":{"m":{"2006":399,"2009":403,"2012":410,"2015":418,"2018":430,"2022":406,"2025":411},"r":{"2006":392,"2009":408,"2012":422,"2015":427,"2018":421,"2022":405,"2025":418},"s":{"2006":412,"2009":401,"2012":410,"2015":411,"2018":415,"2022":403,"2025":435}},"Jordan":{"m":{"2006":384,"2009":387,"2012":386,"2015":380,"2018":400,"2022":361,"2025":388},"r":{"2022":342,"2025":363},"s":{"2022":375,"2025":407}},"Colombia":{"m":{"2006":370,"2009":381,"2012":376,"2015":390,"2018":391,"2022":383,"2025":381},"r":{"2006":385,"2009":413,"2012":403,"2015":425,"2018":412,"2022":409,"2025":399},"s":{"2006":388,"2009":402,"2012":399,"2015":416,"2018":413,"2022":411,"2025":414}},"Qatar":{"m":{"2006":318,"2009":368,"2012":376,"2015":402,"2018":414,"2022":414,"2025":416},"r":{"2006":312,"2009":372,"2012":388,"2015":402,"2018":407,"2022":419,"2025":418},"s":{"2006":349,"2009":379,"2012":384,"2015":418,"2018":419,"2022":432,"2025":434}},"Kyrgyzstan":{"m":{"2006":311,"2009":331,"2025":364},"r":{"2006":285,"2009":314,"2025":344},"s":{"2006":322,"2009":330,"2025":363}},"Singapore":{"m":{"2009":562,"2012":573,"2015":564,"2018":569,"2022":575,"2025":563},"r":{"2009":526,"2012":542,"2015":535,"2018":549,"2022":543,"2025":535},"s":{"2009":542,"2012":551,"2015":556,"2018":551,"2022":561,"2025":560}},"Malta":{"m":{"2009":463,"2015":479,"2018":472,"2022":466,"2025":439},"r":{"2009":442,"2015":447,"2018":448,"2022":445,"2025":415},"s":{"2009":461,"2015":465,"2018":457,"2022":466,"2025":453}},"United Arab Emirates":{"m":{"2009":421,"2012":434,"2015":427,"2018":435,"2022":431,"2025":453},"r":{"2009":431,"2012":442,"2015":434,"2018":432,"2022":417,"2025":433},"s":{"2009":438,"2012":448,"2015":437,"2018":434,"2022":432,"2025":458}},"Mauritius":{"m":{"2009":420,"2025":407},"r":{"2009":407,"2025":405},"s":{"2009":417,"2025":438}},"Trinidad and Tobago":{"m":{"2009":414,"2015":417},"r":{"2009":416,"2015":427},"s":{"2009":410,"2015":425}},"Costa Rica":{"m":{"2009":409,"2012":407,"2015":400,"2018":402,"2022":385,"2025":387},"r":{"2009":443,"2012":441,"2015":427,"2018":426,"2022":415,"2025":416},"s":{"2009":430,"2012":429,"2015":420,"2018":416,"2022":411,"2025":424}},"Kazakhstan":{"m":{"2009":405,"2012":432,"2018":423,"2022":425,"2025":414},"r":{"2009":390,"2012":393,"2018":387,"2022":386,"2025":385},"s":{"2009":400,"2012":425,"2018":397,"2022":423,"2025":420}},"Malaysia":{"m":{"2009":404,"2012":421,"2018":440,"2022":409,"2025":397},"r":{"2009":414,"2012":398,"2018":415,"2022":388,"2025":393},"s":{"2009":422,"2012":420,"2018":438,"2022":416,"2025":419}},"Moldova":{"m":{"2009":397,"2015":420,"2018":421,"2022":414,"2025":410},"r":{"2009":388,"2015":416,"2018":424,"2022":411,"2025":404},"s":{"2009":413,"2015":428,"2018":428,"2022":417,"2025":422}},"Georgia":{"m":{"2009":379,"2015":404,"2018":398,"2022":390,"2025":416},"r":{"2009":374,"2015":401,"2018":380,"2022":374,"2025":384},"s":{"2009":373,"2015":411,"2018":383,"2022":384,"2025":422}},"Cyprus":{"m":{"2012":440,"2015":437,"2018":451,"2022":418,"2025":412},"r":{"2012":449,"2015":443,"2018":424,"2022":381,"2025":379},"s":{"2012":438,"2015":433,"2018":439,"2022":411,"2025":411}},"Lebanon":{"m":{"2015":396,"2018":393,"2025":377},"r":{"2015":347,"2018":353,"2025":331},"s":{"2015":386,"2018":384,"2025":372}},"Kosovo":{"m":{"2015":362,"2018":366,"2022":355,"2025":350},"r":{"2015":347,"2018":353,"2022":342,"2025":340},"s":{"2015":378,"2018":365,"2022":357,"2025":357}},"Algeria":{"m":{"2015":360},"r":{"2015":350},"s":{"2015":376}},"Dominican Republic":{"m":{"2015":328,"2018":325,"2022":339,"2025":339},"r":{"2015":358,"2018":342,"2022":351,"2025":346},"s":{"2015":332,"2018":336,"2022":360,"2025":361}},"B-S-J-Z (China)":{"m":{"2018":591,"2025":612},"r":{"2018":555,"2025":527},"s":{"2018":590,"2025":597}},"Belarus":{"m":{"2018":472},"r":{"2018":474},"s":{"2018":471}},"Brunei Darussalam":{"m":{"2018":430,"2022":442,"2025":435},"r":{"2018":408,"2022":429,"2025":426},"s":{"2018":431,"2022":446,"2025":439}},"Bosnia and Herzegovina":{"m":{"2018":406},"r":{"2018":403},"s":{"2018":398}},"Saudi Arabia":{"m":{"2018":373,"2022":389,"2025":390},"r":{"2018":399,"2022":383,"2025":387},"s":{"2018":386,"2022":390,"2025":413}},"Morocco":{"m":{"2018":368,"2022":365,"2025":355},"r":{"2018":359,"2022":339,"2025":321},"s":{"2018":377,"2022":365,"2025":358}},"Panama":{"m":{"2018":353,"2022":357},"r":{"2018":377,"2022":392},"s":{"2018":365,"2022":388}},"Philippines":{"m":{"2018":353,"2022":355,"2025":371},"r":{"2018":340,"2022":347,"2025":367},"s":{"2018":357,"2022":356,"2025":373}},"Ukraine":{"m":{"2022":440,"2025":431},"r":{"2022":427,"2025":418},"s":{"2022":449,"2025":448}},"Mongolia":{"m":{"2022":425,"2025":419},"r":{"2022":378,"2025":374},"s":{"2022":412,"2025":424}},"Jamaica":{"m":{"2022":377},"r":{"2022":410},"s":{"2022":403}},"Palestine":{"m":{"2022":372,"2025":354},"r":{"2022":356,"2025":350},"s":{"2022":376,"2025":359}},"Uzbekistan":{"m":{"2022":364},"r":{"2022":336},"s":{"2022":355,"2025":438}},"Guatemala":{"m":{"2022":344,"2025":334},"r":{"2022":374,"2025":337},"s":{"2022":373,"2025":351}},"El Salvador":{"m":{"2022":343,"2025":346},"r":{"2022":365,"2025":366},"s":{"2022":373,"2025":385}},"Paraguay":{"m":{"2022":338,"2025":334},"r":{"2022":373,"2025":352},"s":{"2022":368,"2025":355}},"Cambodia":{"m":{"2022":336,"2025":366},"r":{"2022":329,"2025":347},"s":{"2022":347,"2025":382}},"Viet Nam":{"m":{"2025":443},"r":{"2025":392},"s":{"2025":457}},"Armenia":{"m":{"2025":376},"r":{"2025":348},"s":{"2025":369}},"Ecuador":{"m":{"2025":366},"r":{"2025":385},"s":{"2025":393}},"Kenya":{"m":{"2025":326},"r":{"2025":320},"s":{"2025":335}},"Zambia":{"m":{"2025":314},"r":{"2025":325},"s":{"2025":337}},"Rwanda":{"m":{"2025":312},"r":{"2025":301},"s":{"2025":317}}}};
+const YEARS = D.years, SUBJ = {r:"Reading", m:"Mathematics", s:"Science"};
+const ASEAN = new Set(["Singapore","Viet Nam","Brunei Darussalam","Malaysia","Thailand","Philippines","Indonesia","Cambodia"]);
+const BANDS = [
+  {k:"Well above OECD", c:"var(--b1)", r:"+25 or more", t:g=>g>=25},
+  {k:"Above OECD", c:"var(--b2)", r:"0 to +25", t:g=>g>=0},
+  {k:"Just below OECD", c:"var(--b3)", r:"0 to −25", t:g=>g>-25},
+  {k:"Below OECD", c:"var(--b4)", r:"−25 to −75", t:g=>g>-75},
+  {k:"Far below OECD", c:"var(--b5)", r:"more than −75", t:g=>true}];
+const STORY = [
+  {y:2012, s:"r", t:"Best year. Reading reached 441, Thailand's highest ever."},
+  {y:2018, s:"r", t:"Reading fell to 393; Thailand moved back to the 7th row."},
+  {y:2022, s:"r", t:"After COVID every subject hit a low. Reading was 97 points below the OECD."},
+  {y:2025, s:"s", t:"A comeback in all three subjects (+13 to +23 points). Science seat: #53."}];
+let st = {s:"r", yi:8, sel:"Singapore", playing:null, story:null};
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a={}, p) => { const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; };
+const fmtGap = g => (g>0?"+":g<0?"−":"±")+Math.abs(Math.round(g));
+
+function ranking(s, y){
+  const list=[]; for(const c in D.c){ const v=D.c[c][s]?.[y]; if(v!=null) list.push([c,v]); }
+  list.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])); return list;
+}
+function band(g){ return BANDS.find(b=>b.t(g)); }
+function pos(i){ const col=i%10,row=Math.floor(i/10); return [22+col*58+(col>=5?40:0), 70+row*64]; }
+
+// ---------- classroom ----------
+const room=$("room"), desks=new Map();
+el("rect",{x:250,y:6,width:140,height:28,rx:4,class:"teacher"},room);
+el("text",{x:320,y:25,"text-anchor":"middle",fill:"#cfe0d8","font-size":"11","font-family":"Georgia","letter-spacing":"1"},room).textContent="TEACHER'S DESK";
+function deskNode(c){
+  const g=el("g",{class:"desk"+(c==="Thailand"?" th":""),tabindex:0,role:"button"}); g.dataset.c=c;
+  el("rect",{class:"top",x:0,y:0,width:46,height:30,rx:4},g);
+  el("rect",{x:13,y:36,width:20,height:9,rx:2,fill:ASEAN.has(c)?"var(--gold)":"#5c7f74"},g);
+  if(c==="Thailand"){ const t=el("text",{class:"tag",x:23,y:19,"text-anchor":"middle"},g); t.textContent="TH"; }
+  g.addEventListener("mousemove",e=>showTip(e,c)); g.addEventListener("mouseleave",hideTip);
+  g.addEventListener("focus",e=>{const r=g.getBoundingClientRect(); showTip({clientX:r.right,clientY:r.top},c);});
+  g.addEventListener("blur",hideTip);
+  g.addEventListener("click",()=>select(c)); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(c);}});
+  room.appendChild(g); return g;
+}
+function drawRoom(){
+  const y=YEARS[st.yi], list=ranking(st.s,y), o=D.oecd[st.s]?.[y], seen=new Set();
+  list.forEach(([c,v],i)=>{
+    let g=desks.get(c); const fresh=!g; if(fresh){ g=deskNode(c); desks.set(c,g); }
+    const [x,yy]=pos(i); const gap=o!=null?v-o:0;
+    if(fresh){ g.style.transition="none"; g.style.transform=`translate(${x}px,${yy+30}px)`; g.style.opacity=0; g.getBoundingClientRect(); g.style.transition=""; }
+    g.style.transform=`translate(${x}px,${yy}px)`; g.style.opacity=1; g.style.pointerEvents="auto";
+    g.querySelector("rect.top").setAttribute("fill", c==="Thailand"?"var(--red)":band(gap).c);
+    g.classList.toggle("sel", c===st.sel);
+    g.setAttribute("aria-label",`${c}: seat ${i+1} of ${list.length}, ${SUBJ[st.s]} ${y}, score ${v}`);
+    g.dataset.rank=i+1; g.dataset.n=list.length; seen.add(c);
+  });
+  desks.forEach((g,c)=>{ if(!seen.has(c)){ g.style.opacity=0; g.style.pointerEvents="none"; } });
+  // keep Thailand on top
+  const th=desks.get("Thailand"); if(th) room.appendChild(th);
+  $("chalk").innerHTML=`${y}<small>${SUBJ[st.s]} · ${list.length} systems</small>`;
+}
+// ---------- tooltip with sparkline ----------
+const tip=$("tip");
+function spark(c){
+  const s=st.s, pts=YEARS.map(y=>[y,D.c[c][s]?.[y]]).filter(p=>p[1]!=null);
+  const W=200,H=54,x=y=>8+(y-2000)/25*(W-16),yv=v=>H-6-(v-320)/(620-320)*(H-14);
+  let path=pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+yv(p[1]).toFixed(1)).join("");
+  let o=YEARS.map(y=>[y,D.oecd[s]?.[y]]).filter(p=>p[1]!=null).map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+yv(p[1]).toFixed(1)).join("");
+  const dots=pts.map(p=>`<circle cx="${x(p[0])}" cy="${yv(p[1])}" r="2.4" fill="${c==="Thailand"?"#ff6b5a":"#2f7d6b"}"/>`).join("");
+  return `<svg width="${W}" height="${H}"><path d="${o}" fill="none" stroke="#b9b29c" stroke-dasharray="3 3"/><path d="${path}" fill="none" stroke="${c==="Thailand"?"#ff6b5a":"#2f7d6b"}" stroke-width="2"/>${dots}
+  <text x="8" y="${H}" font-size="9" fill="#5d6b66">2000</text><text x="${W-30}" y="${H}" font-size="9" fill="#5d6b66">2025</text></svg>`;
+}
+function showTip(e,c){
+  const g=desks.get(c), y=YEARS[st.yi], v=D.c[c][st.s]?.[y], o=D.oecd[st.s]?.[y];
+  tip.innerHTML=`<div class="n">${c}</div><div class="m">Seat #${g.dataset.rank} of ${g.dataset.n} · ${SUBJ[st.s]} ${y}</div>
+  <div>Score <b>${v}</b> &nbsp; OECD ${o} &nbsp; Gap <b>${fmtGap(v-o)}</b></div>${spark(c)}<div class="m" style="font-size:10.5px">dashed = OECD average · click to compare</div>`;
+  tip.style.opacity=1;
+  const w=tip.offsetWidth,h=tip.offsetHeight; let x=e.clientX+14,yy=e.clientY+14;
+  if(x+w>innerWidth-8) x=e.clientX-w-14; if(yy+h>innerHeight-8) yy=e.clientY-h-14;
+  tip.style.left=x+"px"; tip.style.top=yy+"px";
+}
+function hideTip(){ tip.style.opacity=0; }
+// ---------- Thailand card ----------
+function drawCard(){
+  const y=YEARS[st.yi], list=ranking(st.s,y), i=list.findIndex(r=>r[0]==="Thailand"), card=$("thcard");
+  if(i<0){ card.innerHTML=`<div class="label">Thailand's seat</div><div>No ${SUBJ[st.s].toLowerCase()} score for Thailand in ${y}.</div>`; return; }
+  const v=list[i][1], o=D.oecd[st.s][y], prevY=YEARS.slice(0,st.yi).reverse().find(p=>D.c.Thailand[st.s]?.[p]!=null);
+  const prev=prevY?D.c.Thailand[st.s][prevY]:null, row=Math.floor(i/10)+1, rows=Math.ceil(list.length/10);
+  card.innerHTML=`<div class="label">Thailand's seat · ${SUBJ[st.s]} ${y}</div>
+   <div class="seat"><span class="big">#${i+1}</span><span class="of">of ${list.length} &nbsp;·&nbsp; row ${row} of ${rows}</span></div>
+   <div class="stats"><div>Score<b>${v}</b></div><div>vs OECD<b>${fmtGap(v-o)}</b></div><div>vs ${prevY??"—"}<b>${prev!=null?fmtGap(v-prev):"—"}</b></div></div>`;
+}
+// ---------- compare chart ----------
+function line(svg,pts,x,y,color,w,dash){ if(!pts.length) return; el("path",{d:pts.map((p,i)=>(i?"L":"M")+x(p[0])+","+y(p[1])).join(""),fill:"none",stroke:color,"stroke-width":w,"stroke-dasharray":dash||""},svg);
+  pts.forEach(p=>el("circle",{cx:x(p[0]),cy:y(p[1]),r:2.6,fill:color},svg)); const l=pts[pts.length-1]; return [x(l[0]),y(l[1]),l[1]]; }
+function drawCmp(){
+  const svg=$("cmp"); svg.innerHTML=""; const s=st.s, W=310,H=210,L=34,R=40,T=10,B=22;
+  const series=[["OECD average",D.oecd[s],"#5d6b66",2,"4 3"],["Thailand",D.c.Thailand[s],"#ff6b5a",2.6],[st.sel,D.c[st.sel]?.[s]||{},"#d9a400",2.6]];
+  const all=series.flatMap(r=>Object.values(r[1])); const lo=Math.floor((Math.min(...all)-15)/50)*50, hi=Math.ceil((Math.max(...all)+15)/50)*50;
+  const x=yr=>L+(yr-2000)/25*(W-L-R), y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  for(let v=lo;v<=hi;v+=50){ el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#e2d9c2"},svg); el("text",{x:L-6,y:y(v)+3,"text-anchor":"end","font-size":9,fill:"#5d6b66"},svg).textContent=v; }
+  [2000,2006,2012,2018,2025].forEach(yr=>el("text",{x:x(yr),y:H-6,"text-anchor":"middle","font-size":9,fill:"#5d6b66"},svg).textContent=yr);
+  const cy=YEARS[st.yi]; el("line",{x1:x(cy),x2:x(cy),y1:T,y2:H-B,stroke:"#22302c","stroke-opacity":.25,"stroke-width":8},svg);
+  const ends=[]; series.forEach(([n,obj,c,w,d])=>{ if(n==="Thailand"&&st.sel==="Thailand"&&c==="#d9a400")return; const pts=YEARS.filter(yr=>obj[yr]!=null).map(yr=>[yr,obj[yr]]); const e=line(svg,pts,x,y,c,w,d); if(e) ends.push([...e,c]); });
+  ends.sort((a,b)=>a[1]-b[1]); let last=-99; ends.forEach(e=>{ let yy=Math.max(e[1]+3,last+11); last=yy; el("text",{x:e[0]+5,y:yy,"font-size":10,"font-weight":700,fill:e[3]},svg).textContent=e[2]; });
+  $("cmpTitle").innerHTML= st.sel==="Thailand" ? `<span style="color:#e04a3a">Thailand</span> vs the OECD average` : `<span style="color:#b8860b">${st.sel}</span> vs <span style="color:#e04a3a">Thailand</span>`;
+  $("cmpSub").textContent=`Mean ${SUBJ[s].toLowerCase()} score, every PISA cycle · shaded = ${cy}`;
+  $("kSel").style.display=st.sel==="Thailand"?"none":""; $("kSel").querySelector("span").textContent=st.sel;
+}
+// ---------- controls ----------
+function render(){ drawRoom(); drawCard(); drawCmp();
+  document.querySelectorAll("#subj button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===st.s));
+  $("year").value=st.yi; document.querySelectorAll("#ticks span").forEach((t,i)=>t.classList.toggle("on",i===st.yi));
+  document.querySelectorAll(".step").forEach((b,i)=>b.classList.toggle("on",i===st.story)); }
+function select(c){ st.sel=c; render(); }
+$("subj").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; st.s=b.dataset.s; st.story=null; render(); });
+$("year").addEventListener("input",e=>{ st.yi=+e.target.value; st.story=null; render(); });
+$("ticks").innerHTML=YEARS.map(y=>`<span>${String(y).slice(2)}</span>`).join("");
+$("ticks").addEventListener("click",e=>{ const i=[...$("ticks").children].indexOf(e.target); if(i>=0){ st.yi=i; st.story=null; render(); } });
+$("play").addEventListener("click",()=>{
+  if(st.playing){ clearInterval(st.playing); st.playing=null; $("play").textContent="▶"; return; }
+  $("play").textContent="❚❚"; if(st.yi===8) st.yi=0; st.story=null; render();
+  st.playing=setInterval(()=>{ if(st.yi>=8){ clearInterval(st.playing); st.playing=null; $("play").textContent="▶"; return; } st.yi++; render(); },1700);
+});
+$("steps").innerHTML=STORY.map((s,i)=>`<button class="step" data-i="${i}"><b>${s.y}</b>${s.t}</button>`).join("");
+$("steps").addEventListener("click",e=>{ const b=e.target.closest(".step"); if(!b)return; const s=STORY[+b.dataset.i]; st.yi=YEARS.indexOf(s.y); st.s=s.s; st.story=+b.dataset.i; render(); });
+$("legend").innerHTML=`<div class="label on-dark">Desk colour · gap to OECD average</div>`+BANDS.map(b=>`<div class="row"><span class="sw" style="background:${b.c}"></span>${b.k}<span class="rng">${b.r}</span></div>`).join("")
+ +`<div class="row"><span class="sw" style="background:var(--red)"></span>Thailand<span class="rng"><span class="sw" style="display:inline-block;width:12px;height:5px;background:var(--gold);vertical-align:middle"></span> gold chair = ASEAN</span></div>`;
+render();
+</script>
+</body>
+</html>
