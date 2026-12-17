@@ -193,6 +193,14 @@ function drawCmp(){const svg=$("cmp");svg.innerHTML="";const s=st.s,W=304,H=200,
     el("path",{d:pts.map((p,i)=>(i?"L":"M")+x(p[0])+","+y(p[1])).join(""),fill:"none",stroke:c,"stroke-width":w,"stroke-dasharray":d||"","stroke-linejoin":"round"},svg);
     pts.forEach(p=>el("circle",{cx:x(p[0]),cy:y(p[1]),r:2.6,fill:c},svg));const l=pts[pts.length-1];ends.push([x(l[0]),y(l[1]),l[1],c]);});
   ends.sort((a,b)=>a[1]-b[1]);let last=-99;ends.forEach(e=>{const yy=Math.max(e[1]+3,last+11);last=yy;el("text",{x:e[0]+5,y:yy,"font-size":10,"font-weight":700,fill:e[3]},svg).textContent=e[2];});
+  const guide=el("line",{x1:0,x2:0,y1:T,y2:H-B,stroke:"#e8eef4","stroke-width":1,opacity:0},svg);const cw=(W-L-R)/25*3;
+  YEARS.forEach(yr=>{const hit=el("rect",{x:x(yr)-cw/2,y:T,width:cw,height:H-T-B,fill:"transparent",style:"cursor:crosshair"},svg);
+    const show=e=>{const rows=ser.map(([n,obj,c])=>[n,obj[yr],c]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);if(!rows.length)return hideTip();
+      guide.setAttribute("x1",x(yr));guide.setAttribute("x2",x(yr));guide.setAttribute("opacity",.35);
+      const th=D.c.Thailand[s][yr],oe=D.oecd[s][yr];
+      tip.innerHTML=`<div class="n">${yr} · ${SUBJ[s]}</div>`+rows.map(([n,v,c])=>`<div style="display:flex;justify-content:space-between;gap:16px;margin-top:4px"><span><span style="display:inline-block;width:10px;height:3px;border-radius:2px;background:${c};vertical-align:middle;margin-right:6px"></span>${n}</span><b>${v}</b></div>`).join("")+(th!=null&&oe!=null?`<div class="m" style="margin-top:6px;font-size:10.5px">Thailand vs OECD: ${fmtGap(th-oe)}</div>`:"");
+      tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let tx=e.clientX+14,ty=e.clientY+14;if(tx+w>innerWidth-8)tx=e.clientX-w-14;if(ty+h>innerHeight-8)ty=e.clientY-h-14;tip.style.left=tx+"px";tip.style.top=ty+"px";};
+    hit.addEventListener("mousemove",show);hit.addEventListener("mouseleave",()=>{guide.setAttribute("opacity",0);hideTip();});});
   $("cmpTitle").innerHTML=st.sel==="Thailand"?`<span style="color:var(--red)">Thailand</span> vs the OECD average`:`<span style="color:var(--gold)">${st.sel}</span> vs <span style="color:var(--red)">Thailand</span>`;
   $("cmpSub").textContent=`Mean ${SUBJ[s].toLowerCase()} score, every PISA cycle · highlight = ${cy}`;
   $("kSel").style.display=st.sel==="Thailand"?"none":"";$("kSel").querySelector("span").textContent=st.sel;}
